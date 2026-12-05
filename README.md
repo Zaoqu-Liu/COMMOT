@@ -8,6 +8,9 @@
 >   (`group_cell_communication(dissimilarity_method='graphwave')`). Before, `import commot` failed whenever `karateclub` was missing, and
 >   its dependency chain does not install on current Python versions. `setup.cfg`: `karateclub` moved from the required packages to
 >   the extra `graphwave`.
+> * `commot/tools/_spatial_communication.py`, `CellCommunication.__init__` (two lines): `df_ligrec.iloc[i][0]` is `df_ligrec.iloc[i, 0]`. The old form
+>   reads a Series by integer label, which pandas 3 no longer falls back to a position for; it made
+>   `cluster_communication_spatial_permutation` (which builds its table with string column names) fail under pandas 3. Same values as before.
 > * Version `0.0.3.post1`, so that this build can be told apart from PyPI `0.0.3`.
 > * Nothing else: the algorithm, the optimal-transport code and the results are unchanged. On the same inputs the numbers are those of
 >   upstream (checked on Python 3.13, numpy 2.5, scipy 1.18, POT 0.9.7; the largest difference to the results of 0.0.3 on Python 3.11 was

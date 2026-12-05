@@ -55,8 +55,8 @@ class CellCommunication(object):
             self.recs = list(set(df_ligrec.iloc[:,1]).intersection(data_genes))
             A = np.inf * np.ones([len(self.ligs), len(self.recs)], float)
             for i in range(len(df_ligrec)):
-                tmp_lig = df_ligrec.iloc[i][0]
-                tmp_rec = df_ligrec.iloc[i][1]
+                tmp_lig = df_ligrec.iloc[i, 0]
+                tmp_rec = df_ligrec.iloc[i, 1]
                 if tmp_lig in self.ligs and tmp_rec in self.recs:
                     if cost_scale is None:
                         A[self.ligs.index(tmp_lig), self.recs.index(tmp_rec)] = 1.0
