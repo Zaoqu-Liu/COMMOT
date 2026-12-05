@@ -15,7 +15,6 @@ from scipy.stats import spearmanr, pearsonr
 from sklearn.preprocessing import normalize
 from sklearn.neighbors import kneighbors_graph
 from sklearn.decomposition import PCA
-import karateclub
 
 from .._utils import partial_corr
 from .._utils import semipartial_corr
@@ -662,6 +661,9 @@ def group_cell_communication(
             A_signal_bin_sym.eliminate_zeros()
             A_signal_bin_sym.data[:] = 1
             A = A_spatial + A_signal_bin_sym
+            # karateclub is imported here, not at module level: only this GraphWave option needs it, and its
+            # dependency chain is heavy and does not install on current Python versions.
+            import karateclub
             gw = karateclub.GraphWave(**kw_graphwave)
             G = nx.from_scipy_sparse_matrix(A)
             gw.fit(G)

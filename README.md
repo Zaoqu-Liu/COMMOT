@@ -1,3 +1,21 @@
+> **OmniSpatial fork (branch `omnispatial`).** This is a fork of [zcang/COMMOT](https://github.com/zcang/COMMOT) (MIT, licence and
+> authorship unchanged), made at upstream commit `d117445`, used by OmniSpatial to run COMMOT. What this fork changes and why:
+>
+> * `pyproject.toml`: the build requirements were `setuptools ~= 59.8` and `cython ~= 0.29.24`. The package is pure Python (no
+>   extension is compiled, there is no `setup.py`), so Cython is dropped and setuptools is `>= 61`. With the old pins a build in an
+>   isolated environment fails on current Python versions, and `pip install --no-build-isolation` was needed.
+> * `commot/tools/_downstream_analysis.py`: `import karateclub` moved from the top of the module into the one branch that needs it
+>   (`group_cell_communication(dissimilarity_method='graphwave')`). Before, `import commot` failed whenever `karateclub` was missing, and
+>   its dependency chain does not install on current Python versions. `setup.cfg`: `karateclub` moved from the required packages to
+>   the extra `graphwave`.
+> * Version `0.0.3.post1`, so that this build can be told apart from PyPI `0.0.3`.
+> * Nothing else: the algorithm, the optimal-transport code and the results are unchanged. On the same inputs the numbers are those of
+>   upstream (checked on Python 3.13, numpy 2.5, scipy 1.18, POT 0.9.7; the largest difference to the results of 0.0.3 on Python 3.11 was
+>   below 2e-14 over 12 ligand-receptor pairs).
+> * The `main` branch of this fork holds an earlier, separate set of changes (an optimised rewrite, 2025-12) and is not part of this branch.
+>
+> Upstream README follows unchanged.
+
 # COMMOT
 Screening cell-cell communication in spatial transcriptomics via collective optimal transport 
 
